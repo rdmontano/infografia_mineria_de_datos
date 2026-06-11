@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Infografía Interactiva | Fundamentos de la Minería de Datos</title>
+  <style>
+    :root{
+      --navy:#071f4f;
+      --blue:#0b4db8;
+      --blue2:#1976d2;
+      --sky:#eaf5ff;
+      --sky2:#f5fbff;
+      --purple:#6c3fd1;
+      --purple2:#f0eaff;
+      --yellow:#ffd76a;
+      --orange:#ffb02e;
+      --green:#1f9d67;
+      --red:#d64545;
+      --ink:#1b2430;
+      --muted:#5d6979;
+      --line:#c8ddf6;
+      --white:#ffffff;
+      --shadow:0 12px 35px rgba(7,31,79,.10);
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family: Arial, Helvetica, sans-serif;
+      color:var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(25,118,210,.16), transparent 35%),
+        radial-gradient(circle at bottom right, rgba(108,63,209,.12), transparent 30%),
+        linear-gradient(135deg,#f8fcff,#ffffff);
+    }
+
+    .page{
+      width:min(1180px, 94%);
+      margin:auto;
+      padding:26px 0 48px;
+    }
+
+    .hero{
+      position:relative;
+      overflow:hidden;
+      border-radius:34px;
+      color:white;
+      padding:42px 34px;
+      background:
+        linear-gradient(135deg, rgba(7,31,79,.97), rgba(11,77,184,.92)),
+        url("data:image/svg+xml,%3Csvg width='140' height='140' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.12' stroke-width='2'%3E%3Cpath d='M10 20h50v30h40'/%3E%3Ccircle cx='10' cy='20' r='4'/%3E%3Ccircle cx='100' cy='50' r='4'/%3E%3Cpath d='M30 100h50v-20h40'/%3E%3Ccircle cx='30' cy='100' r='4'/%3E%3Ccircle cx='120' cy='80' r='4'/%3E%3C/g%3E%3C/svg%3E");
+      box-shadow:var(--shadow);
+    }
+
+    .hero-grid{
+      display:grid;
+      grid-template-columns:1.4fr .8fr;
+      gap:22px;
+      align-items:center;
+      position:relative;
+      z-index:1;
+    }
+
+    .badge{
+      display:inline-flex;
+      gap:8px;
+      align-items:center;
+      padding:9px 14px;
+      border-radius:999px;
+      background:rgba(255,255,255,.13);
+      border:1px solid rgba(255,255,255,.25);
+      font-weight:700;
+      margin-bottom:14px;
+    }
+
+    h1{
+      margin:0;
+      font-size:clamp(2.1rem,5vw,4.7rem);
+      line-height:.96;
+      letter-spacing:.3px;
+      text-transform:uppercase;
+    }
+
+    .hero p{
+      margin:18px 0 0;
+      font-size:clamp(1rem,2vw,1.25rem);
+      line-height:1.5;
+      max-width:780px;
+      color:#e7f2ff;
+    }
+
+    .hero-visual{
+      background:rgba(255,255,255,.12);
+      border:1px solid rgba(255,255,255,.22);
+      border-radius:28px;
+      padding:22px;
+      text-align:center;
+      backdrop-filter: blur(6px);
+    }
+
+    .big-icon{font-size:5rem}
+    .mini-code{
+      display:inline-block;
+      margin-top:12px;
+      font-family: "Courier New", monospace;
+      color:#bfe0ff;
+      letter-spacing:1px;
+      line-height:1.35;
+      text-align:left;
+    }
+
+    .toolbar{
+      position:sticky;
+      top:0;
+      z-index:10;
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      align-items:center;
+      justify-content:space-between;
+      margin:18px 0;
+      padding:12px;
+      border-radius:22px;
+      background:rgba(255,255,255,.88);
+      border:1px solid var(--line);
+      box-shadow:0 8px 24px rgba(7,31,79,.08);
+      backdrop-filter:blur(8px);
+    }
+
+    nav{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+    }
+
+    nav a, .tool-btn{
+      text-decoration:none;
+      border:0;
+      color:var(--blue);
+      background:#eef6ff;
+      border:1px solid #c9e1fb;
+      padding:9px 12px;
+      border-radius:999px;
+      font-weight:800;
+      font-size:.92rem;
+      cursor:pointer;
+    }
+
+    nav a:hover,.tool-btn:hover{background:#dfefff}
+
+    .progress{
+      height:10px;
+      background:#e7f1fc;
+      border-radius:999px;
+      overflow:hidden;
+      margin:22px 0 8px;
+      border:1px solid #d1e5fb;
+    }
+    .progress span{
+      display:block;
+      height:100%;
+      width:0%;
+      background:linear-gradient(90deg,var(--blue2),var(--purple));
+      transition:.3s;
+    }
+
+    .section{
+      background:var(--white);
+      border:1px solid var(--line);
+      border-radius:28px;
+      padding:24px;
+      box-shadow:var(--shadow);
+      margin-top:18px;
+    }
+
+    .section-title{
+      display:flex;
+      gap:14px;
+      align-items:center;
+      margin-bottom:14px;
+    }
+
+    .num{
+      width:48px;height:48px;
+      flex:0 0 48px;
+      border-radius:16px;
+      color:white;
+      background:linear-gradient(135deg,var(--blue),var(--purple));
+      display:grid;
+      place-items:center;
+      font-size:1.35rem;
+      font-weight:900;
+      box-shadow:0 8px 18px rgba(25,118,210,.22);
+    }
+
+    h2{
+      margin:0;
+      color:var(--navy);
+      font-size:clamp(1.35rem,2.3vw,1.85rem);
+    }
+
+    .lead{
+      color:var(--muted);
+      line-height:1.55;
+      margin:8px 0 18px;
+    }
+
+    .concept-grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:14px;
+    }
+
+    .concept-card{
+      border:1.5px solid var(--line);
+      background:linear-gradient(180deg,#ffffff,#f7fbff);
+      border-radius:22px;
+      padding:18px;
+      text-align:center;
+      cursor:pointer;
+      transition:.25s;
+      min-height:180px;
+    }
+
+    .concept-card:hover,.flip:hover,.kdd-step:hover,.task-box:hover{
+      transform:translateY(-4px);
+      box-shadow:0 14px 28px rgba(7,31,79,.12);
+      border-color:#9cc7f4;
+    }
+
+    .emoji{font-size:2.6rem;margin-bottom:8px}
+    .concept-card h3,.task-box h3{margin:4px 0 8px;color:var(--blue)}
+    .small{font-size:.94rem;color:var(--muted);line-height:1.45}
+
+    .example-strip{
+      margin-top:14px;
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:12px;
+    }
+
+    .example{
+      padding:14px;
+      border-radius:18px;
+      border:1px solid var(--line);
+      background:#fbfdff;
+      line-height:1.4;
+    }
+
+    .example strong{color:var(--blue)}
+
+    details{
+      border:1px solid var(--line);
+      background:#fbfdff;
+      border-radius:18px;
+      padding:13px 15px;
+      margin-top:10px;
+    }
+
+    summary{
+      cursor:pointer;
+      font-weight:900;
+      color:var(--blue);
+    }
+
+    .two{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:16px;
+    }
+
+    .callout{
+      border-radius:22px;
+      padding:18px;
+      border:1.5px solid var(--line);
+      background:#f7fbff;
+    }
+
+    .bad{background:#fff4f4;border-color:#f2bcbc}
+    .good{background:#effff6;border-color:#bfe8d2}
+    .gold{background:#fff7d6;border-color:#f0d26b}
+
+    .triad{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:14px;
+      margin-top:12px;
+    }
+
+    .flip{
+      position:relative;
+      min-height:210px;
+      border-radius:22px;
+      border:1.5px solid var(--line);
+      background:#fff;
+      perspective:1000px;
+      cursor:pointer;
+      transition:.25s;
+    }
+
+    .flip-inner{
+      position:absolute;
+      inset:0;
+      transition:transform .6s;
+      transform-style:preserve-3d;
+    }
+
+    .flip.active .flip-inner{transform:rotateY(180deg)}
+
+    .flip-front,.flip-back{
+      position:absolute;
+      inset:0;
+      padding:20px;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      backface-visibility:hidden;
+      border-radius:22px;
+    }
+
+    .flip-front{background:linear-gradient(180deg,#fff,#f7fbff)}
+    .flip-back{
+      background:linear-gradient(135deg,var(--blue),var(--purple));
+      color:white;
+      transform:rotateY(180deg);
+    }
+
+    .task-wrap{
+      display:grid;
+      grid-template-columns:1fr auto 1fr;
+      gap:16px;
+      align-items:stretch;
+    }
+
+    .task-box{
+      border-radius:24px;
+      border:1.5px solid var(--line);
+      padding:20px;
+      background:#fbfdff;
+      transition:.25s;
+    }
+
+    .task-box ul{line-height:1.7}
+    .vs{
+      align-self:center;
+      display:grid;
+      place-items:center;
+      width:60px;height:60px;
+      border-radius:50%;
+      background:var(--navy);
+      color:white;
+      font-weight:900;
+      font-size:1.2rem;
+    }
+
+    .kdd-line{
+      display:grid;
+      grid-template-columns:repeat(6,1fr);
+      gap:12px;
+      margin-top:18px;
+    }
+
+    .kdd-step{
+      border:1.5px solid var(--line);
+      background:linear-gradient(180deg,#fff,#f7fbff);
+      border-radius:20px;
+      padding:16px 10px;
+      min-height:150px;
+      text-align:center;
+      cursor:pointer;
+      transition:.25s;
+    }
+
+    .kdd-step.active{
+      background:linear-gradient(135deg,#eef6ff,#f0eaff);
+      border-color:var(--purple);
+      box-shadow:0 12px 25px rgba(108,63,209,.14);
+    }
+
+    .kdd-info{
+      margin-top:14px;
+      padding:16px;
+      border-radius:18px;
+      background:#eef6ff;
+      border:1.5px solid #bcd9f5;
+      font-weight:700;
+      color:var(--navy);
+    }
+
+    .interactive-note{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      margin-top:14px;
+      padding:15px;
+      border-radius:18px;
+      background:#fff7d6;
+      border:1.5px solid #e7c54a;
+      font-weight:900;
+      color:#694800;
+    }
+
+    .quiz{
+      background:linear-gradient(135deg,#ffffff,#f5fbff);
+    }
+
+    .question{
+      padding:16px;
+      border:1px solid var(--line);
+      border-radius:18px;
+      background:white;
+      margin:12px 0;
+    }
+
+    .answers{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-top:10px;
+    }
+
+    .answer-btn{
+      border:1px solid #c9e1fb;
+      background:#eef6ff;
+      color:var(--blue);
+      border-radius:999px;
+      padding:10px 13px;
+      font-weight:800;
+      cursor:pointer;
+    }
+
+    .feedback{
+      margin-top:10px;
+      font-weight:900;
+    }
+    .ok{color:var(--green)}
+    .no{color:var(--red)}
+
+    .score{
+      margin-top:14px;
+      padding:14px;
+      border-radius:18px;
+      background:#eef6ff;
+      border:1px solid #c9e1fb;
+      font-weight:900;
+      color:var(--navy);
+    }
+
+    footer{
+      margin-top:18px;
+      background:var(--navy);
+      color:white;
+      border-radius:28px;
+      padding:24px;
+      box-shadow:var(--shadow);
+    }
+
+    footer p{line-height:1.55;color:#e8f2ff}
+    footer small{color:#bcd9f5}
+
+    @media(max-width:900px){
+      .hero-grid,.two,.task-wrap{grid-template-columns:1fr}
+      .concept-grid,.example-strip,.triad,.kdd-line{grid-template-columns:1fr}
+      .vs{margin:auto}
+      .toolbar{position:static}
+    }
+
+    @media print{
+      .toolbar,.progress,.answer-btn{display:none}
+      body{background:white}
+      .hero,.section,footer{box-shadow:none;break-inside:avoid}
+      .flip .flip-inner{transform:none!important}
+      .flip-back{display:none}
+      details{break-inside:avoid}
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <div class="hero-grid">
+        <div>
+          <div class="badge">🧠 Recurso conceptual interactivo</div>
+          <h1>Fundamentos de la Minería de Datos</h1>
+          <p>Del dato al conocimiento: una explicación visual sobre cómo la minería de datos ayuda a filtrar información, descubrir patrones y apoyar la toma de decisiones.</p>
+        </div>
+        <div class="hero-visual">
+          <div class="big-icon">🗄️➡️📊➡️💡</div>
+          <div class="mini-code">
+            10101 datos<br>
+            01010 patrones<br>
+            11100 conocimiento
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <nav>
+        <a href="#jerarquia">Jerarquía</a>
+        <a href="#infoxicacion">Infoxicación</a>
+        <a href="#multi">Multidisciplinariedad</a>
+        <a href="#taxonomia">Taxonomía</a>
+        <a href="#kdd">KDD</a>
+        <a href="#quiz">Quiz</a>
+      </nav>
+      <button class="tool-btn" onclick="window.print()">🖨️ Imprimir / Guardar PDF</button>
+    </div>
+
+    <div class="progress" aria-label="Progreso de lectura">
+      <span id="bar"></span>
+    </div>
+
+    <section class="section" id="jerarquia">
+      <div class="section-title"><div class="num">1</div><h2>Jerarquía Cognitiva: Dato → Información → Conocimiento</h2></div>
+      <p class="lead">Esta jerarquía permite comprender que los datos por sí solos no resuelven problemas. Primero deben organizarse, contextualizarse e interpretarse para convertirse en conocimiento útil.</p>
+
+      <div class="concept-grid">
+        <article class="concept-card" onclick="toggleDetail('d1')">
+          <div class="emoji">🗄️</div>
+          <h3>Dato</h3>
+          <p class="small">Elemento aislado, sin explicación completa.</p>
+          <details id="d1"><summary>Ver más</summary><p>Ejemplo: “150 ventas”. Todavía no indica si es bueno, malo o relevante.</p></details>
+        </article>
+
+        <article class="concept-card" onclick="toggleDetail('d2')">
+          <div class="emoji">📊</div>
+          <h3>Información</h3>
+          <p class="small">Dato organizado con contexto.</p>
+          <details id="d2"><summary>Ver más</summary><p>Ejemplo: “Las ventas crecieron 20% en mayo”. Ya existe comparación y sentido.</p></details>
+        </article>
+
+        <article class="concept-card" onclick="toggleDetail('d3')">
+          <div class="emoji">💡</div>
+          <h3>Conocimiento</h3>
+          <p class="small">Interpretación que permite decidir.</p>
+          <details id="d3"><summary>Ver más</summary><p>Ejemplo: “Conviene reforzar el inventario en temporada alta”.</p></details>
+        </article>
+      </div>
+
+      <div class="example-strip">
+        <div class="example"><strong>Dato:</strong><br>150 ventas</div>
+        <div class="example"><strong>Información:</strong><br>Las ventas crecieron 20% en mayo.</div>
+        <div class="example"><strong>Conocimiento:</strong><br>Reforzar inventario en temporada alta.</div>
+      </div>
+    </section>
+
+    <section class="section" id="infoxicacion">
+      <div class="section-title"><div class="num">2</div><h2>Infoxicación: exceso de datos, poca comprensión</h2></div>
+      <p class="lead">La infoxicación es la sobrecarga de información que dificulta identificar qué datos son verdaderamente útiles para analizar una situación o tomar decisiones.</p>
+
+      <div class="two">
+        <div class="callout bad">
+          <h3>⚠️ Problema</h3>
+          <p>Las organizaciones reciben datos en grandes cantidades: registros, comentarios, ventas, correos, redes sociales y documentos. Muchos son incompletos, repetidos o desestructurados.</p>
+        </div>
+        <div class="callout good">
+          <h3>✅ Solución desde la minería de datos</h3>
+          <p>La minería de datos permite limpiar, filtrar, seleccionar y analizar información para descubrir patrones significativos y reducir el ruido informativo.</p>
+        </div>
+      </div>
+
+      <details>
+        <summary>Ejemplo aplicado</summary>
+        <p>Una empresa puede analizar miles de comentarios de clientes para descubrir cuáles son los reclamos más frecuentes, qué productos generan satisfacción y qué decisiones comerciales conviene tomar.</p>
+      </details>
+    </section>
+
+    <section class="section" id="multi">
+      <div class="section-title"><div class="num">3</div><h2>Multidisciplinariedad de la Minería de Datos</h2></div>
+      <p class="lead">La minería de datos no pertenece a una sola área. Funciona gracias a la convergencia de la estadística, el aprendizaje automático y las tecnologías de bases de datos.</p>
+
+      <div class="triad">
+        <div class="flip" onclick="flip(this)">
+          <div class="flip-inner">
+            <div class="flip-front"><div class="emoji">📈</div><h3>Estadística</h3><p class="small">Haz clic para girar</p></div>
+            <div class="flip-back"><h3>Estadística</h3><p>Identifica tendencias, relaciones, probabilidades y comportamientos en los datos.</p></div>
+          </div>
+        </div>
+
+        <div class="flip" onclick="flip(this)">
+          <div class="flip-inner">
+            <div class="flip-front"><div class="emoji">🤖</div><h3>Machine Learning</h3><p class="small">Haz clic para girar</p></div>
+            <div class="flip-back"><h3>Machine Learning</h3><p>Construye modelos que aprenden de los datos y ayudan a predecir o clasificar resultados.</p></div>
+          </div>
+        </div>
+
+        <div class="flip" onclick="flip(this)">
+          <div class="flip-inner">
+            <div class="flip-front"><div class="emoji">🗃️</div><h3>Bases de datos</h3><p class="small">Haz clic para girar</p></div>
+            <div class="flip-back"><h3>Bases de datos</h3><p>Almacenan, ordenan y permiten acceder a grandes volúmenes de información.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="taxonomia">
+      <div class="section-title"><div class="num">4</div><h2>Taxonomía de las Tareas: Predictivas vs. Descriptivas</h2></div>
+      <p class="lead">Las tareas se diferencian según el propósito del análisis: anticipar resultados futuros o describir patrones existentes.</p>
+
+      <div class="task-wrap">
+        <article class="task-box">
+          <h3>🔮 Tareas predictivas</h3>
+          <p>Anticipan resultados futuros a partir de datos históricos.</p>
+          <ul>
+            <li><strong>Clasificación:</strong> asigna una categoría.</li>
+            <li><strong>Regresión:</strong> estima valores numéricos.</li>
+            <li><strong>Predicción:</strong> proyecta comportamientos futuros.</li>
+          </ul>
+          <div class="callout gold"><strong>Ejemplo:</strong> predecir si un cliente comprará o no un producto.</div>
+        </article>
+
+        <div class="vs">VS</div>
+
+        <article class="task-box">
+          <h3>🧩 Tareas descriptivas</h3>
+          <p>Descubren patrones, grupos o relaciones dentro de los datos.</p>
+          <ul>
+            <li><strong>Clustering:</strong> agrupa datos similares.</li>
+            <li><strong>Reglas de asociación:</strong> encuentra relaciones entre elementos.</li>
+            <li><strong>Segmentación:</strong> divide datos en grupos útiles.</li>
+          </ul>
+          <div class="callout gold"><strong>Ejemplo:</strong> agrupar clientes con hábitos de compra similares.</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="kdd">
+      <div class="section-title"><div class="num">5</div><h2>Proceso KDD: Knowledge Discovery in Databases</h2></div>
+      <p class="lead">El proceso KDD es el camino metodológico para descubrir conocimiento útil. La etapa algorítmica de minería de datos es importante, pero es solo una parte del flujo completo.</p>
+
+      <div class="kdd-line">
+        <div class="kdd-step active" onclick="kdd(this, 'Selección: se eligen los datos relevantes para el problema que se desea analizar.')">🗄️<br><strong>Selección</strong></div>
+        <div class="kdd-step" onclick="kdd(this, 'Preprocesamiento: se limpian errores, duplicados, datos incompletos o inconsistencias.')">⚙️<br><strong>Preprocesamiento</strong></div>
+        <div class="kdd-step" onclick="kdd(this, 'Transformación: los datos se organizan en un formato adecuado para analizarlos.')">🔢<br><strong>Transformación</strong></div>
+        <div class="kdd-step" onclick="kdd(this, 'Minería de datos: se aplican algoritmos para descubrir patrones, relaciones o predicciones.')">⛏️<br><strong>Minería de datos</strong></div>
+        <div class="kdd-step" onclick="kdd(this, 'Interpretación y evaluación: se revisa si los patrones encontrados son válidos, comprensibles y útiles.')">📋<br><strong>Interpretación y evaluación</strong></div>
+        <div class="kdd-step" onclick="kdd(this, 'Conocimiento: los resultados se convierten en decisiones, acciones o mejoras concretas.')">💡<br><strong>Conocimiento</strong></div>
+      </div>
+
+      <div class="kdd-info" id="kddText">Selección: se eligen los datos relevantes para el problema que se desea analizar.</div>
+
+      <div class="interactive-note">⭐ Idea clave: la minería de datos es solo una fase del proceso KDD, no todo el proceso completo.</div>
+    </section>
+
+    <section class="section quiz" id="quiz">
+      <div class="section-title"><div class="num">✓</div><h2>Actividad interactiva rápida</h2></div>
+      <p class="lead">Responde las preguntas para comprobar la comprensión de los conceptos principales.</p>
+
+      <div class="question">
+        <strong>1. ¿La clasificación es una tarea predictiva o descriptiva?</strong>
+        <div class="answers">
+          <button class="answer-btn" onclick="answer('r1', true)">Predictiva</button>
+          <button class="answer-btn" onclick="answer('r1', false)">Descriptiva</button>
+        </div>
+        <div id="r1" class="feedback"></div>
+      </div>
+
+      <div class="question">
+        <strong>2. ¿Qué problema ayuda a reducir la minería de datos?</strong>
+        <div class="answers">
+          <button class="answer-btn" onclick="answer('r2', true)">Infoxicación</button>
+          <button class="answer-btn" onclick="answer('r2', false)">Falta de electricidad</button>
+          <button class="answer-btn" onclick="answer('r2', false)">Diseño gráfico</button>
+        </div>
+        <div id="r2" class="feedback"></div>
+      </div>
+
+      <div class="question">
+        <strong>3. ¿La minería de datos representa todo el proceso KDD?</strong>
+        <div class="answers">
+          <button class="answer-btn" onclick="answer('r3', false)">Sí, es todo el proceso</button>
+          <button class="answer-btn" onclick="answer('r3', true)">No, es solo una fase</button>
+        </div>
+        <div id="r3" class="feedback"></div>
+      </div>
+
+      <div class="question">
+        <strong>4. ¿Qué área permite almacenar y organizar grandes volúmenes de información?</strong>
+        <div class="answers">
+          <button class="answer-btn" onclick="answer('r4', false)">Clustering</button>
+          <button class="answer-btn" onclick="answer('r4', true)">Bases de datos</button>
+          <button class="answer-btn" onclick="answer('r4', false)">Conocimiento</button>
+        </div>
+        <div id="r4" class="feedback"></div>
+      </div>
+
+      <div class="score" id="score">Puntaje: 0 / 4</div>
+    </section>
+
+    <footer>
+      <h2>Conclusión</h2>
+      <p>La minería de datos convierte datos masivos en información útil y conocimiento práctico. Su valor está en reducir la infoxicación, encontrar patrones y apoyar la toma de decisiones. El proceso KDD demuestra que el conocimiento se construye mediante una secuencia organizada: seleccionar, limpiar, transformar, analizar, interpretar y aplicar.</p>
+      <small><strong>Fuentes de referencia:</strong> IBM Think; Fayyad, Piatetsky-Shapiro y Smyth (1996); Fuentes (2018).</small>
+    </footer>
+  </main>
+
+<script>
+let score = 0;
+const answered = {};
+
+function toggleDetail(id){
+  const detail = document.getElementById(id);
+  if(detail){ detail.open = !detail.open; }
+}
+
+function flip(card){
+  card.classList.toggle('active');
+}
+
+function kdd(el, text){
+  document.querySelectorAll('.kdd-step').forEach(s => s.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('kddText').textContent = text;
+}
+
+function answer(id, correct){
+  const f = document.getElementById(id);
+  if(!answered[id]){
+    answered[id] = true;
+    if(correct){ score++; }
+  }
+  f.className = 'feedback ' + (correct ? 'ok' : 'no');
+  f.textContent = correct ? '✅ Correcto. Muy bien.' : '❌ Incorrecto. Revisa el concepto y vuelve a intentarlo.';
+  document.getElementById('score').textContent = 'Puntaje: ' + score + ' / 4';
+}
+
+window.addEventListener('scroll', () => {
+  const doc = document.documentElement;
+  const total = doc.scrollHeight - doc.clientHeight;
+  const progress = total > 0 ? (doc.scrollTop / total) * 100 : 0;
+  document.getElementById('bar').style.width = progress + '%';
+});
+</script>
+</body>
+</html>
